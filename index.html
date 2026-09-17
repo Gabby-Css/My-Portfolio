@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Benarkuu | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAV BAR ===== -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gabriel Benarkuu</div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Hi, I'm Gabriel Benarkuu</h1>
+      <h2>Software Developer | Problem Solver | Builder</h2>
+      <p>
+        I'm a Computer Science student at Kwame Nkrumah University of Science
+        and Technology (KNUST), passionate about building useful digital
+        solutions, creating impactful products, and exploring the endless
+        possibilities of technology.
+      </p>
+      <div class="hero-links">
+        <a href="#projects">View My Projects</a>
+        <span> | </span>
+        <a href="assets/Gabriel_Benarkuu_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- TODO: swap this div for <img src="assets/profile.jpg" alt="Gabriel Benarkuu" /> -->
+      <div class="placeholder-box">Add Your Photo Here</div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <div class="placeholder-box small">Your Workspace Photo</div>
+      <div class="about-text">
+        <p>
+          I'm Gabriel Benarkuu - friends call me Lilgabby - a Computer Science
+          student at KNUST. I love coding, learning new technologies, and
+          turning ideas into real-world solutions. I'm always open to new
+          challenges, collaborations, and opportunities to grow, both as a
+          developer and as a person.
+        </p>
+        <p>
+          When I'm not coding, you'll probably find me doing graphic design
+          work for friends and my community, or exploring ways to make
+          everyday life a little easier with technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <div class="skills-content">
+      <ul class="skills-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Java</li>
+        <li>Flutter</li>
+        <li>SQL</li>
+        <li>Git &amp; GitHub</li>
+        <li>Problem Solving</li>
+        <li>Communication</li>
+      </ul>
+      <pre class="code-box"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Building the future&lt;/h1&gt;
+  &lt;p&gt;One line of code at a time.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section id="projects" class="projects">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="placeholder-box project-thumb">SkillSwap</div>
+        <h3>SkillSwap</h3>
+        <p>
+          A peer-to-peer skill exchange app for KNUST students - you teach a
+          skill you know and learn one you want, no money in the core loop.
+          Built with Flutter and Firebase.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+
+      <div class="project-card">
+        <div class="placeholder-box project-thumb">AudienceInsights</div>
+        <h3>AudienceInsights</h3>
+        <p>
+          A cross-platform creator analytics app built for CODEQUEST 2026
+          (Group 8/110) with React Native on the frontend and a Spring Boot
+          backend. I built the authentication service.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+
+      <div class="project-card">
+        <div class="placeholder-box project-thumb">Your Next Build</div>
+        <h3>Add Your Project</h3>
+        <p>
+          Placeholder card - swap this out for the next thing you build.
+        </p>
+        <a href="#">View Project</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE SECTION ===== -->
+  <section id="experience" class="experience">
+    <h2>Experience</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Organization</th>
+          <th>Duration</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Auth Service Developer</td>
+          <td>CODEQUEST 2026 (Group 8/110)</td>
+          <td>2026</td>
+          <td>Built the authentication service for AudienceInsights, a cross-platform creator analytics app.</td>
+        </tr>
+        <tr>
+          <td>Freelance Graphic Designer</td>
+          <td>Community Projects</td>
+          <td>Ongoing</td>
+          <td>Designed flyers and graphics for community members and events.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== EDUCATION SECTION ===== -->
+  <section id="education" class="education">
+    <h2>Education</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Degree</th>
+          <th>Institution</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BSc. Computer Science</td>
+          <td>Kwame Nkrumah University of Science and Technology (KNUST)</td>
+          <td>2025 - 2028</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <div class="contact-content">
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:yawbenarkuu@gmail.com">yawbenarkuu@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+233203225160">0203225160</a></p>
+        <p><strong>Location:</strong> Kumasi, Ghana</p>
+        <p>Find me on:</p>
+        <ul class="social-list">
+          <li><a href="https://github.com/Gabby-Css" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/gabbytog" target="_blank" rel="noopener">X</a></li>
+        </ul>
+      </div>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your message" rows="4" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 Gabriel Benarkuu. All rights reserved.</p>
+    <nav class="footer-nav">
+      <a href="#home">Home</a> |
+      <a href="#about">About</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#projects">Projects</a> |
+      <a href="#experience">Experience</a> |
+      <a href="#education">Education</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

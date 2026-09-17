@@ -1,0 +1,335 @@
+/* ============================================
+   BASE / RESET
+   Keeping this simple on purpose so it's easy
+   to read and tweak later.
+============================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #111;
+  line-height: 1.6;
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+}
+
+a {
+  color: #0645ad; /* classic "hyperlink blue" like the reference image */
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+section {
+  padding: 60px 8%;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+section h2 {
+  font-size: 1.9rem;
+  margin-bottom: 30px;
+}
+
+/* ============================================
+   NAV BAR
+============================================ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ============================================
+   HERO
+============================================ */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1 1 420px;
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.hero-text h2 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+
+.hero-image {
+  flex: 1 1 260px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================
+   PLACEHOLDER BOXES
+   Swap these out for real <img> tags once you
+   have your own photos / screenshots.
+============================================ */
+.placeholder-box {
+  background: #f0f0f0;
+  border: 1px dashed #999;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 300px;
+  height: 220px;
+  border-radius: 4px;
+}
+
+.placeholder-box.small {
+  max-width: 340px;
+  height: 200px;
+}
+
+.placeholder-box.project-thumb {
+  height: 150px;
+  max-width: 100%;
+  margin-bottom: 14px;
+}
+
+/* ============================================
+   ABOUT
+============================================ */
+.about-content {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.about-text {
+  flex: 1 1 400px;
+}
+
+.about-text p {
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   SKILLS
+============================================ */
+.skills-content {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.skills-list {
+  list-style: disc;
+  padding-left: 20px;
+  flex: 1 1 200px;
+}
+
+.skills-list li {
+  margin-bottom: 8px;
+}
+
+.code-box {
+  flex: 1 1 340px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 20px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   PROJECTS
+============================================ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.project-card h3 {
+  margin-bottom: 8px;
+}
+
+.project-card p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   TABLES (Experience / Education)
+============================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f7f7f7;
+}
+
+/* ============================================
+   CONTACT
+============================================ */
+.contact-content {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.contact-info {
+  flex: 1 1 260px;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+}
+
+.social-list {
+  list-style: none;
+  margin-top: 6px;
+}
+
+.social-list li {
+  margin-bottom: 6px;
+}
+
+form {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+form label {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+form input,
+form textarea {
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+form button {
+  align-self: flex-start;
+  padding: 8px 18px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+form button:hover {
+  background: #333;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.footer-nav {
+  margin-top: 8px;
+}
+
+.footer-nav a {
+  margin: 0 2px;
+}
+
+/* ============================================
+   RESPONSIVE - small screens
+============================================ */
+@media (max-width: 700px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    position: absolute;
+    top: 60px;
+    right: 8%;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 16px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
