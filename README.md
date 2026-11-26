@@ -3,21 +3,15 @@
 <img src="assets/readme/banner.svg" alt="Gabriel Benarkuu. Frontend developer, backend developer, UI/UX designer, LLM security certified. All systems go, open to internships and work." width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/status-open_to_internships_and_work-22c55e?style=for-the-badge" alt="Status: open to internships and work" />
+  <img src="assets/readme/badges/status.svg" alt="Status: open to internships and work" />
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&amp;logo=css3&amp;logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript" />
+  <img src="assets/readme/badges/tech.svg" alt="Built with HTML5, CSS3 and JavaScript" />
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/framework-none-3b82f6?style=flat-square" alt="No framework" />
-  <img src="https://img.shields.io/badge/build_step-none-22d3ee?style=flat-square" alt="No build step" />
-  <img src="https://img.shields.io/badge/dependencies-0-a855f7?style=flat-square" alt="Zero dependencies" />
-  <img src="https://img.shields.io/badge/trackers-none-22c55e?style=flat-square" alt="No trackers" />
-  <img src="https://img.shields.io/badge/reduced_motion-supported-f59e0b?style=flat-square" alt="Reduced motion supported" />
+  <img src="assets/readme/badges/facts.svg" alt="No framework, no build step, zero dependencies, no trackers, reduced motion supported" />
 </p>
 
 <p>
@@ -94,17 +88,17 @@ Only tools used in real projects.
 
 | Project | What it does | Stack | Status | Links |
 |---|---|---|---|---|
-| **AudienceInsights** | Creator analytics platform: microservices backend and mobile app | Spring Boot, PostgreSQL, JWT, React Native | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/AudienceInsights) |
-| **Pulse: Fitness Tracker** | Log steps, water, sleep and workouts, then watch the weekly charts move | Node.js, Express 5, SQLite, Chart.js | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/Fitness_tracker) |
-| **SplitUp: Expense Splitter** | Add what everyone spent, and it works out exactly who owes whom | Node.js, Express 5, SQLite | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/Expense_splitter) |
-| **Booking Scheduler** | Pick a day, pick a slot, confirm. The database makes double-booking impossible | Node.js, Express 5, SQLite, iCalendar | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/Booking-app) |
-| **Expense Tracker API** | RESTful expense API with filtering, sorting, pagination and tests | Node.js, Express, Supertest | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/Expense-Tracker-API---Group-3A) |
-| **RecipeHub** | Search meals, browse categories, follow the steps and save your favourites | React 19, Vite, React Router | ![Live](https://img.shields.io/badge/Live-0891b2?style=flat-square) | [Code](https://github.com/Gabby-Css/recipehub) · [Live](https://recipehub-kkzl52xvp-gabby-css.vercel.app/) |
-| **SkillSwap** | Peer-to-peer skill exchange for KNUST students: teach one skill, learn another | Flutter, Riverpod, Firebase, Paystack | ![In progress](https://img.shields.io/badge/In_progress-f59e0b?style=flat-square) | Private |
-| **Library Management System** | Analysed, designed and built twice: Flask and SQLite, then Spring Boot, PostgreSQL and React | Spring Boot, PostgreSQL, React, Flask | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | Private |
-| **NOLAP Pay USSD Simulator** | A mobile-money `*1145#` USSD flow, simulated end to end in Python | Python, state machines | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | [Code](https://github.com/Gabby-Css/Nolap_pay) |
-| **Snack Vending System** | A complete vending machine written in NASM: inventory, admin panel and stats | x86 Assembly, NASM | ![Shipped](https://img.shields.io/badge/Shipped-22c55e?style=flat-square) | Private |
-| **Fixora** | Campus facility issue reporting: report it, track it, get it fixed | Figma, UI/UX, design system | ![In progress](https://img.shields.io/badge/In_progress-f59e0b?style=flat-square) | Private |
+| **AudienceInsights** | Creator analytics platform: microservices backend and mobile app | Spring Boot, PostgreSQL, JWT, React Native | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/AudienceInsights) |
+| **Pulse: Fitness Tracker** | Log steps, water, sleep and workouts, then watch the weekly charts move | Node.js, Express 5, SQLite, Chart.js | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/Fitness_tracker) |
+| **SplitUp: Expense Splitter** | Add what everyone spent, and it works out exactly who owes whom | Node.js, Express 5, SQLite | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/Expense_splitter) |
+| **Booking Scheduler** | Pick a day, pick a slot, confirm. The database makes double-booking impossible | Node.js, Express 5, SQLite, iCalendar | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/Booking-app) |
+| **Expense Tracker API** | RESTful expense API with filtering, sorting, pagination and tests | Node.js, Express, Supertest | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/Expense-Tracker-API---Group-3A) |
+| **RecipeHub** | Search meals, browse categories, follow the steps and save your favourites | React 19, Vite, React Router | ![Live](assets/readme/badges/status-live.svg) | [Code](https://github.com/Gabby-Css/recipehub) · [Live](https://recipehub-kkzl52xvp-gabby-css.vercel.app/) |
+| **SkillSwap** | Peer-to-peer skill exchange for KNUST students: teach one skill, learn another | Flutter, Riverpod, Firebase, Paystack | ![In progress](assets/readme/badges/status-progress.svg) | Private |
+| **Library Management System** | Analysed, designed and built twice: Flask and SQLite, then Spring Boot, PostgreSQL and React | Spring Boot, PostgreSQL, React, Flask | ![Shipped](assets/readme/badges/status-shipped.svg) | Private |
+| **NOLAP Pay USSD Simulator** | A mobile-money `*1145#` USSD flow, simulated end to end in Python | Python, state machines | ![Shipped](assets/readme/badges/status-shipped.svg) | [Code](https://github.com/Gabby-Css/Nolap_pay) |
+| **Snack Vending System** | A complete vending machine written in NASM: inventory, admin panel and stats | x86 Assembly, NASM | ![Shipped](assets/readme/badges/status-shipped.svg) | Private |
+| **Fixora** | Campus facility issue reporting: report it, track it, get it fixed | Figma, UI/UX, design system | ![In progress](assets/readme/badges/status-progress.svg) | Private |
 
 ## Run it locally
 
@@ -125,7 +119,7 @@ Use `python3` instead of `python` on macOS and Linux.
 
 **Update the CV PDF.** Edit `resume.html`, open it in Chrome, click *Print / Save as PDF*, choose *Save as PDF*, turn on *Background graphics*, and save over `assets/Gabriel_Benarkuu_CV.pdf`.
 
-**Change the README art.** The banner, terminal, skills belt and divider in `assets/readme/` are plain SVG files with CSS animation. They are self-hosted, run no scripts, and stop animating for visitors who prefer reduced motion.
+**Change the README art.** The banner, terminal, skills belt, divider and badges in `assets/readme/` are plain SVG files, with CSS animation where they move. They are self-hosted, run no scripts, and stop animating for visitors who prefer reduced motion.
 
 <details>
 <summary><b>Files</b></summary>
@@ -142,7 +136,7 @@ assets/
   certs/                    certificate PDFs and images
   img/                      profile, project covers, og-image.jpg (link preview)
   fonts/                    self-hosted fonts + licence
-  readme/                   animated SVG art and screenshots used in this README
+  readme/                   animated SVG art, badges and screenshots used in this README
   favicon.svg
 ```
 
@@ -166,7 +160,7 @@ After deploying, open `index.html` and:
 - The only third-party request the site makes is to the public GitHub API, and the Privacy dialog says so.
 - The contact form opens the visitor's own email app. Nothing is sent to or stored by the site.
 - Fonts are self-hosted. There are no API keys or secrets in the code.
-- This README's artwork is self-hosted SVG. Only the small status badges are loaded from shields.io, and only when the README is viewed.
+- This README's artwork and badges are self-hosted SVG files, so viewing it needs nothing from outside GitHub.
 
 ## Credits and licences
 
@@ -180,14 +174,14 @@ After deploying, open `index.html` and:
 Open to internships and junior roles in frontend development, backend development and UI/UX design. Remote, hybrid or on-site in Ghana. Email is the quickest way to reach me.
 
 <p>
-  <a href="mailto:yawbenarkuu@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-EA4335?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email" /></a>
-  <a href="https://github.com/Gabby-Css"><img src="https://img.shields.io/badge/GitHub-Gabby--Css-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub: Gabby-Css" /></a>
-  <a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:yawbenarkuu@gmail.com"><img src="assets/readme/badges/contact-email.svg" alt="Email" /></a>
+  <a href="https://github.com/Gabby-Css"><img src="assets/readme/badges/contact-github.svg" alt="GitHub: Gabby-Css" /></a>
+  <a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/"><img src="assets/readme/badges/contact-linkedin.svg" alt="LinkedIn" /></a>
 </p>
 <p>
-  <a href="https://x.com/gabbytog"><img src="https://img.shields.io/badge/X-gabbytog-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="X: gabbytog" /></a>
-  <a href="https://www.instagram.com/lilgabby_yb/"><img src="https://img.shields.io/badge/Instagram-lilgabby__yb-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white" alt="Instagram: lilgabby_yb" /></a>
-  <a href="https://www.snapchat.com/add/lilgabby_yb"><img src="https://img.shields.io/badge/Snapchat-lilgabby__yb-FFFC00?style=for-the-badge&amp;logo=snapchat&amp;logoColor=black" alt="Snapchat: lilgabby_yb" /></a>
+  <a href="https://x.com/gabbytog"><img src="assets/readme/badges/contact-x.svg" alt="X: gabbytog" /></a>
+  <a href="https://www.instagram.com/lilgabby_yb/"><img src="assets/readme/badges/contact-instagram.svg" alt="Instagram: lilgabby_yb" /></a>
+  <a href="https://www.snapchat.com/add/lilgabby_yb"><img src="assets/readme/badges/contact-snapchat.svg" alt="Snapchat: lilgabby_yb" /></a>
 </p>
 
 <img src="assets/readme/divider.svg" alt="" width="100%" />
