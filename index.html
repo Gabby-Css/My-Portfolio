@@ -1,238 +1,985 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gabriel Benarkuu | Portfolio</title>
+  <title>Gabriel Benarkuu | Frontend &amp; Backend Developer, UI/UX Designer</title>
+  <meta name="description" content="Gabriel Benarkuu is a Computer Science student at KNUST who designs interfaces in Figma and builds them with React, Node.js and Spring Boot. Certified LLM Security Professional, open to internships." />
+  <meta name="author" content="Gabriel Benarkuu" />
+  <meta name="theme-color" content="#060a16" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Social share preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gabriel Benarkuu | Frontend &amp; Backend Developer, UI/UX Designer" />
+  <meta property="og:description" content="I design web apps in Figma and build them front to back. KNUST Computer Science student, CLLMSP certified, open to internships." />
+  <!-- After deploying, change these two image paths to the full URL, e.g. https://YOUR-SITE/assets/img/og-image.jpg,
+       and add <meta property="og:url"> + <link rel="canonical"> with your live address. -->
+  <meta property="og:image" content="assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gabriel Benarkuu, frontend and backend developer and UI/UX designer, Computer Science at KNUST" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/img/og-image.jpg" />
+  <meta name="twitter:site" content="@gabbytog" />
+
+  <!-- Fonts are self-hosted (SIL Open Font License), so no third-party font requests -->
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Apply the saved theme before paint to avoid a flash -->
+  <script>
+    try { var t = localStorage.getItem("gb-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+
+  <!-- Structured data: helps search engines and AI assistants understand who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Benarkuu",
+    "alternateName": ["Benarkuu Gabriel Gbiel Junior", "Lilgabby"],
+    "jobTitle": "Frontend & Backend Developer, UI/UX Designer (Student)",
+    "email": "mailto:yawbenarkuu@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kumasi", "addressCountry": "GH" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kwame Nkrumah University of Science and Technology" },
+    "knowsAbout": ["React", "Node.js", "Express", "Spring Boot", "REST APIs", "PostgreSQL", "UI/UX design", "Figma", "LLM security"],
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "Certified LLM Security Professional (CLLMSP)", "recognizedBy": { "@type": "Organization", "name": "Red Team Leaders" } },
+      { "@type": "EducationalOccupationalCredential", "name": "NOLAP Vacation Internship 2026: Frontend Development", "recognizedBy": { "@type": "Organization", "name": "NOLAP Technologies" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Foundational Course in Backend Development", "recognizedBy": { "@type": "Organization", "name": "BeTechified" } },
+      { "@type": "EducationalOccupationalCredential", "name": "Full Stack Developer Internship", "recognizedBy": { "@type": "Organization", "name": "CareerGhana" } }
+    ],
+    "sameAs": [
+      "https://github.com/Gabby-Css",
+      "https://www.linkedin.com/in/yawbenarkuu-12b238348/",
+      "https://x.com/gabbytog",
+      "https://www.instagram.com/lilgabby_yb/",
+      "https://www.snapchat.com/add/lilgabby_yb"
+    ]
+  }
+  </script>
 </head>
 <body>
 
+  <!-- ===== ICON SPRITE (one place for every icon) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></g></symbol>
+      <symbol id="i-snapchat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></g></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 17 6-6-6-6M12 19h8"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></g></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></g></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></g></symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></g></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></g></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+      <symbol id="i-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 14.5A3 3 0 0 0 7 17l1.9-2h6.2l1.9 2a3 3 0 0 0 5-2.5l-.7-5.9A4 4 0 0 0 17.3 5z"/></g></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m18 15-6-6-6 6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></g></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></g></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></g></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></g></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.2-2.9L3 3M21 3l-6.2 6.2"/></g></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h2M14 15h2"/></g></symbol>
+      <symbol id="i-api" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g></symbol>
+      <symbol id="i-recipe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0zM12 3v3M8 4.5 9 6.5M16 4.5 15 6.5"/></g></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g></symbol>
+      <symbol id="i-ussd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01"/></g></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- ===== NAV BAR ===== -->
-  <header>
-    <nav class="navbar">
-      <div class="logo">Gabriel Benarkuu</div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Main">
+      <a href="#home" class="logo" aria-label="Gabriel Benarkuu, back to top">
+        <span class="logo-mark">GB</span><span class="logo-text">Gabriel<span class="logo-dot">.</span></span>
+      </a>
+
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-mobile-only"><a href="resume.html">Resume</a></li>
       </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn kbd-btn" id="paletteBtn" aria-label="Open command palette (Ctrl+K)" title="Command palette (Ctrl+K)">
+          <svg><use href="#i-search"/></svg><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch colour theme" title="Switch theme">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hire-btn">Hire Me</a>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <!-- ===== HERO SECTION ===== -->
-  <section id="home" class="hero">
-    <div class="hero-text">
-      <h1>Hi, I'm Gabriel Benarkuu</h1>
-      <h2>Software Developer | Problem Solver | Builder</h2>
-      <p>
-        I'm a Computer Science student at Kwame Nkrumah University of Science
-        and Technology (KNUST), passionate about building useful digital
-        solutions, creating impactful products, and exploring the endless
-        possibilities of technology.
-      </p>
-      <div class="hero-links">
-        <a href="#projects">View My Projects</a>
-        <span> | </span>
-        <a href="assets/Gabriel_Benarkuu_CV.pdf" download>Download CV</a>
-      </div>
-    </div>
-    <div class="hero-image">
-      <!-- TODO: swap this div for <img src="assets/profile.jpg" alt="Gabriel Benarkuu" /> -->
-      <div class="placeholder-box profile-photo"><img src="assets/ProfileImage.png" alt="Gabriel Benarkuu" /></div>
-    </div>
-  </section>
+  <!-- Side dot navigation (desktop) -->
+  <nav class="dot-nav" aria-label="Section shortcuts">
+    <a href="#home" data-label="Home"></a>
+    <a href="#impact" data-label="Impact"></a>
+    <a href="#focus" data-label="What I build"></a>
+    <a href="#about" data-label="About"></a>
+    <a href="#skills" data-label="Skills"></a>
+    <a href="#projects" data-label="Projects"></a>
+    <a href="#experience" data-label="Experience"></a>
+    <a href="#certifications" data-label="Certifications"></a>
+    <a href="#arena" data-label="Hackathons"></a>
+    <a href="#contact" data-label="Contact"></a>
+  </nav>
 
-  <!-- ===== ABOUT SECTION ===== -->
-  <section id="about" class="about">
-    <h2>About Me</h2>
-    <div class="about-content">
-      <div class="placeholder-box small"><img src="assets/AboutMe.png" alt="My Workspace Photo" /></div>
-      <div class="about-text">
+  <main id="main">
 
-        <p>
-          I'm Gabriel Benarkuu - friends call me Lilgabby - a Computer Science
-          student at KNUST. I love coding, learning new technologies, and
-          turning ideas into real-world solutions. I'm always open to new
-          challenges, collaborations, and opportunities to grow, both as a
-          developer and as a person.
-        </p>
-        <p>
-          When I'm not coding, you'll probably find me doing graphic design
-          work for friends and my community, or exploring ways to make
-          everyday life a little easier with technology.
-        </p>
-      </div>
-    </div>
-  </section>
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-  <!-- ===== SKILLS SECTION ===== -->
-  <section id="skills" class="skills">
-    <h2>Skills</h2>
-    <div class="skills-content">
-      <ul class="skills-list">
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>Python</li>
-        <li>Java</li>
-        <li>Flutter</li>
-        <li>SQL</li>
-        <li>Git &amp; GitHub</li>
-        <li>Problem Solving</li>
-        <li>Communication</li>
-      </ul>
-      <pre class="code-box"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;title&gt;My Portfolio&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Building the future&lt;/h1&gt;
-  &lt;p&gt;One line of code at a time.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-    </div>
-  </section>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="status-pill"><span class="pulse-dot"></span> All systems go · open to internships and work</p>
+          <p class="hero-kicker mono">hello, world. I'm</p>
+          <h1 class="hero-name">Gabriel <span class="grad-text">Benarkuu</span></h1>
+          <p class="hero-role mono" aria-live="polite">
+            <span class="prompt">&gt;</span> <span id="typed">frontend developer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-lead">
+            I'm a Computer Science student at <strong>KNUST</strong>. I design screens in Figma,
+            build them in React, and write the Node.js and Spring Boot APIs that sit behind them.
+            I'm also a <strong>Certified LLM Security Professional</strong>, so keeping people's data safe is part of how I build.
+          </p>
 
-  <!-- ===== PROJECTS SECTION ===== -->
-  <section id="projects" class="projects">
-    <h2>Featured Projects</h2>
-    <div class="project-grid">
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">View my work <svg><use href="#i-arrow"/></svg></a>
+            <a href="assets/Gabriel_Benarkuu_CV.pdf" class="btn btn-ghost" download>Download CV <svg><use href="#i-download"/></svg></a>
+            <button class="btn btn-ghost btn-terminal" data-open="terminal"><svg><use href="#i-terminal"/></svg> Open terminal</button>
+          </div>
 
-      <div class="project-card">
-        <div class="placeholder-box project-thumb"><img src="assets/SkillSwap.png" alt="SkillSwap" /></div>
-        <h3>SkillSwap</h3>
-        <p>
-          A peer-to-peer skill exchange app for KNUST students - you teach a
-          skill you know and learn one you want, no money in the core loop.
-          Built with Flutter and Firebase.
-        </p>
-        <a href="#">View Project</a>
+          <ul class="social-row" aria-label="Social links">
+            <li><a href="https://github.com/Gabby-Css" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://x.com/gabbytog" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a></li>
+            <li><a href="https://www.instagram.com/lilgabby_yb/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+            <li><a href="https://www.snapchat.com/add/lilgabby_yb" target="_blank" rel="noopener" aria-label="Snapchat"><svg><use href="#i-snapchat"/></svg></a></li>
+            <li><a href="mailto:yawbenarkuu@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait" id="portrait">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <picture>
+              <source srcset="assets/img/profile.webp" type="image/webp" />
+              <img src="assets/img/profile.jpg" alt="Portrait of Gabriel Benarkuu in a black suit and tie" width="640" height="800" fetchpriority="high" />
+            </picture>
+            <span class="float-chip chip-a"><svg><use href="#i-shield"/></svg> CLLMSP Certified</span>
+            <span class="float-chip chip-b"><svg><use href="#i-briefcase"/></svg> NOLAP Intern '26</span>
+            <span class="float-chip chip-c"><svg><use href="#i-cap"/></svg> KNUST · CS</span>
+          </div>
+        </div>
       </div>
 
-      <div class="project-card">
-        <div class="placeholder-box project-thumb"><img src="assets/AudienceInsights.png" alt="AudienceInsights" /></div>
-        <h3>AudienceInsights</h3>
-        <p>
-          A cross-platform creator analytics app built for CODEQUEST 2026
-          (Group 8/110) with React Native on the frontend and a Spring Boot
-          backend. I built the authentication service.
-        </p>
-        <a href="#">View Project</a>
+      <a href="#impact" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== IMPACT IN NUMBERS ===== -->
+    <section id="impact" class="impact">
+      <div class="container impact-grid">
+        <div class="stat reveal">
+          <div class="stat-num"><span class="count" id="repoCount" data-target="20">0</span><span class="plus">+</span></div>
+          <p class="stat-label">Public GitHub repos</p>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span class="count" data-target="11">0</span></div>
+          <p class="stat-label">Projects built</p>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span class="count" data-target="4">0</span></div>
+          <p class="stat-label">Verifiable certificates</p>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span class="count" data-target="3">0</span></div>
+          <p class="stat-label">Tech events in 2026</p>
+        </div>
       </div>
+    </section>
 
-      <div class="project-card">
-        <div class="placeholder-box project-thumb"><img src="assets/next-build.png" alt="My Next Build" /></div>
-        <h3>Add Your Project</h3>
-        <p>
-          Placeholder card - swap this out for the next thing you build.
-        </p>
-        <a href="#">View Project</a>
+    <!-- ===== WHAT I BUILD ===== -->
+    <section id="focus" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 01 what I build</p>
+          <h2>What I work on</h2>
+          <p class="section-sub">Hover over a card, or tap it on your phone, to see what that looks like in my projects.</p>
+        </header>
+
+        <div class="focus-grid">
+          <button class="flip-card reveal" aria-label="Frontend: show details">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <span class="focus-icon"><svg><use href="#i-layout"/></svg></span>
+                <span class="focus-title">Frontend</span>
+                <span class="focus-meta mono">React · HTML · CSS · Flutter</span>
+                <span class="focus-more">In practice <svg><use href="#i-arrow"/></svg></span>
+              </span>
+              <span class="flip-back">
+                <span class="focus-title">Frontend in practice</span>
+                <span class="flip-list">
+                  <span>Responsive layouts that work on a cheap phone too</span>
+                  <span>React apps with routing, state and saved favourites</span>
+                  <span>Dark mode and keyboard-friendly UI by default</span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card reveal" aria-label="Backend and APIs: show details">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <span class="focus-icon"><svg><use href="#i-server"/></svg></span>
+                <span class="focus-title">Backend &amp; APIs</span>
+                <span class="focus-meta mono">Node · Express · Spring</span>
+                <span class="focus-more">In practice <svg><use href="#i-arrow"/></svg></span>
+              </span>
+              <span class="flip-back">
+                <span class="focus-title">Backend in practice</span>
+                <span class="flip-list">
+                  <span>REST APIs with validation, pagination and tests</span>
+                  <span>Login done properly: JWT, bcrypt, httpOnly cookies</span>
+                  <span>SQL constraints that stop bad data getting in</span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card reveal" aria-label="UI/UX design: show details">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <span class="focus-icon"><svg><use href="#i-pen"/></svg></span>
+                <span class="focus-title">UI/UX Design</span>
+                <span class="focus-meta mono">Figma · Wireframes · Flows</span>
+                <span class="focus-more">In practice <svg><use href="#i-arrow"/></svg></span>
+              </span>
+              <span class="flip-back">
+                <span class="focus-title">Design in practice</span>
+                <span class="flip-list">
+                  <span>Admin and technician screens for Fixora in Figma</span>
+                  <span>User flows sketched before any code is written</span>
+                  <span>A graphic designer's eye for type and colour</span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="flip-card reveal" aria-label="AI and security: show details">
+            <span class="flip-inner">
+              <span class="flip-front">
+                <span class="focus-icon"><svg><use href="#i-shield"/></svg></span>
+                <span class="focus-title">AI &amp; Security</span>
+                <span class="focus-meta mono">LLM security · Secure coding</span>
+                <span class="focus-more">In practice <svg><use href="#i-arrow"/></svg></span>
+              </span>
+              <span class="flip-back">
+                <span class="focus-title">Security in practice</span>
+                <span class="flip-list">
+                  <span>Certified LLM Security Professional (CLLMSP)</span>
+                  <span>Secrets in .env, never in the repo</span>
+                  <span>Took part in the Lexsi AI Safety Hackathon 2026</span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <img src="assets/img/workspace.webp" alt="Laptop with code open on a wooden desk beside a notebook and plants" loading="lazy" width="900" height="626" />
+          <div class="about-badge">
+            <span class="mono">~/kumasi</span>
+            <strong>Shipping since 2025</strong>
+          </div>
+        </div>
 
-  <!-- ===== EXPERIENCE SECTION ===== -->
-  <section id="experience" class="experience">
-    <h2>Experience</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Role</th>
-          <th>Organization</th>
-          <th>Duration</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Auth Service Developer</td>
-          <td>CODEQUEST 2026 (Group 8/110)</td>
-          <td>2026</td>
-          <td>Built the authentication service for AudienceInsights, a cross-platform creator analytics app.</td>
-        </tr>
-        <tr>
-          <td>Freelance Graphic Designer</td>
-          <td>Community Projects</td>
-          <td>Ongoing</td>
-          <td>Designed flyers and graphics for community members and events.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+        <div class="about-text">
+          <header class="section-head left reveal">
+            <p class="kicker mono">// 02 about</p>
+            <h2>A bit about me</h2>
+          </header>
+          <p class="reveal">
+            I'm Gabriel Benarkuu, but most people call me <em>Lilgabby</em>. I'm in my third year of
+            Computer Science at KNUST in Kumasi. I enjoy both ends of an app. On the backend I like
+            designing APIs and getting login and permissions right. On the frontend I care about how a
+            screen looks and feels, which comes from the graphic design work I still do on the side.
+          </p>
+          <p class="reveal">
+            2026 kept me busy. I did a frontend internship at <strong>NOLAP Technologies</strong>, finished
+            <strong>BeTechified</strong>'s backend course, passed the <strong>CLLMSP</strong> exam and joined the
+            volunteer tech team at <strong>NASA Space Apps</strong>. I also did field data collection with
+            <strong>MIHOSO International Foundation</strong>, and that job changed how I see data. Every row in a
+            database started as a real person answering a question, so one careless entry can throw off a whole report.
+          </p>
 
-  <!-- ===== EDUCATION SECTION ===== -->
-  <section id="education" class="education">
-    <h2>Education</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Degree</th>
-          <th>Institution</th>
-          <th>Year</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>BSc. Computer Science</td>
-          <td>Kwame Nkrumah University of Science and Technology (KNUST)</td>
-          <td>2025 - 2028</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+          <div class="tabs reveal" id="aboutTabs">
+            <div class="tab-list" role="tablist" aria-label="More about me">
+              <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">How I work</button>
+              <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">What I bring</button>
+              <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">Beyond code</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+              <p>I start by understanding the problem and sketching the screens. Then I plan the data and build the smallest version that works, test it, and clean it up. Every repo gets a README, because the next person to open the code (often me, a month later) shouldn't have to guess what it does.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+              <ul class="check-list">
+                <li>Backend basics I've practised a lot: REST, auth, SQL and tests</li>
+                <li>UI/UX: I design in Figma first, then build it for real</li>
+                <li>Teamwork from group projects, hackathons and the NASA Space Apps tech team</li>
+                <li>An eye for layout and colour from freelance graphic design</li>
+                <li>Security habits, backed by the CLLMSP certification</li>
+              </ul>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+              <ul class="check-list">
+                <li>Designing flyers and event graphics for people in my community</li>
+                <li>Video editing and making content</li>
+                <li>Gaming, which is where a lot of my UI ideas come from</li>
+              </ul>
+            </div>
+          </div>
 
-  <!-- ===== CONTACT SECTION ===== -->
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <div class="contact-content">
-      <div class="contact-info">
-        <p><strong>Email:</strong> <a href="mailto:yawbenarkuu@gmail.com">yawbenarkuu@gmail.com</a></p>
-        <p><strong>Phone:</strong> <a href="tel:+233203225160">0203225160</a></p>
-        <p><strong>Location:</strong> Kumasi, Ghana</p>
-        <p>Find me on:</p>
-        <ul class="social-list">
-          <li><a href="https://github.com/Gabby-Css" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://x.com/gabbytog" target="_blank" rel="noopener">X</a></li>
-        </ul>
+          <dl class="facts reveal">
+            <div><dt>Based in</dt><dd>Kumasi, Ghana</dd></div>
+            <div><dt>Studying</dt><dd>BSc Computer Science, KNUST ('28)</dd></div>
+            <div><dt>Focus</dt><dd>Frontend · Backend · UI/UX</dd></div>
+            <div><dt>Open to</dt><dd>Remote · Hybrid · On-site in Ghana</dd></div>
+          </dl>
+        </div>
       </div>
-      <form id="contactForm">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your name" required />
+    </section>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="Your email" required />
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 03 skills</p>
+          <h2>Skills &amp; tools</h2>
+          <p class="section-sub">Only things I've used in real projects, grouped by what they're for.</p>
+        </header>
 
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Your message" rows="4" required></textarea>
+        <div class="skill-groups">
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-code"/></svg> Languages</h3>
+            <ul class="chips">
+              <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>C++</li><li>Dart</li><li>SQL</li><li>x86 Assembly</li>
+            </ul>
+          </article>
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-server"/></svg> Backend</h3>
+            <ul class="chips">
+              <li>Node.js</li><li>Express</li><li>Spring Boot</li><li>REST APIs</li><li>JWT / bcrypt auth</li>
+            </ul>
+          </article>
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-database"/></svg> Data</h3>
+            <ul class="chips">
+              <li>PostgreSQL</li><li>SQLite</li><li>Firebase / Firestore</li><li>Database design</li>
+            </ul>
+          </article>
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-layout"/></svg> Frontend</h3>
+            <ul class="chips">
+              <li>React</li><li>Vite</li><li>HTML5</li><li>CSS3</li><li>Responsive UI</li><li>Flutter</li><li>React Native</li><li>Expo</li>
+            </ul>
+          </article>
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-pen"/></svg> UI/UX Design</h3>
+            <ul class="chips">
+              <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>User flows</li><li>Graphic design</li>
+            </ul>
+          </article>
+          <article class="skill-group reveal">
+            <h3><svg><use href="#i-tool"/></svg> Tools &amp; Security</h3>
+            <ul class="chips">
+              <li>Git &amp; GitHub</li><li>Docker</li><li>Linux CLI</li><li>nginx</li><li>LLM security</li>
+            </ul>
+          </article>
+        </div>
 
-        <button type="submit">Send Message</button>
-      </form>
-    </div>
-  </section>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>React</span><span>Figma</span><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>PostgreSQL</span><span>UI/UX</span><span>Flutter</span><span>Docker</span><span>TypeScript</span><span>Python</span><span>Git</span>
+            <span>React</span><span>Figma</span><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>PostgreSQL</span><span>UI/UX</span><span>Flutter</span><span>Docker</span><span>TypeScript</span><span>Python</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 04 projects</p>
+          <h2>Things I've built</h2>
+          <p class="section-sub">Filter by type, then open any card to see how it was built.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="backend" aria-pressed="false">Backend</button>
+          <button class="filter" data-filter="fullstack" aria-pressed="false">Web apps</button>
+          <button class="filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button class="filter" data-filter="systems" aria-pressed="false">Systems</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid" aria-live="polite">
+          <noscript><p>Turn on JavaScript to see the project cards, or visit <a href="https://github.com/Gabby-Css">github.com/Gabby-Css</a>.</p></noscript>
+        </div>
+
+        <div class="center">
+          <button class="btn btn-ghost" id="showMore">Show all projects</button>
+        </div>
+
+        <!-- Live from GitHub -->
+        <div class="gh-block reveal">
+          <div class="gh-head">
+            <h3><svg><use href="#i-github"/></svg> Fresh from GitHub</h3>
+            <a href="https://github.com/Gabby-Css?tab=repositories" target="_blank" rel="noopener" class="link-arrow">All repositories <svg><use href="#i-external"/></svg></a>
+          </div>
+          <div class="gh-list" id="ghList"></div>
+          <p class="gh-note mono" id="ghNote">Loading latest repositories…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 05 experience</p>
+          <h2>Where I've put in the work</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-briefcase"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Frontend Development Intern</h3>
+                <span class="tl-date mono">Sep to Oct 2026</span>
+              </div>
+              <p class="tl-org">NOLAP Technologies · Ghana <span class="tag">Internship</span></p>
+              <ul>
+                <li>Spent four weeks on the Frontend Development track of NOLAP's 2026 Vacation Internship.</li>
+                <li>Built web interfaces as part of the programme.</li>
+                <li>My certificate credits "the dedication and quality of work shown throughout".</li>
+              </ul>
+              <a class="tl-link" href="#cert-nolap">View certificate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-server"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Backend Development Trainee</h3>
+                <span class="tl-date mono">Completed Oct 2026</span>
+              </div>
+              <p class="tl-org">BeTechified <span class="tag">Training</span></p>
+              <ul>
+                <li>Finished BeTechified's Foundational Course in Backend Development, built on Node.js and Express.</li>
+                <li>Built REST APIs during the course, including the Group 3A Expense Tracker API with its own test suite.</li>
+                <li>Got comfortable with CRUD design, input validation and proper error handling.</li>
+              </ul>
+              <a class="tl-link" href="#cert-betechified">View certificate <svg><use href="#i-arrow"/></svg></a>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-rocket"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Technical Team Volunteer</h3>
+                <span class="tl-date mono">2026</span>
+              </div>
+              <p class="tl-org">NASA International Space Apps Challenge <span class="tag">Volunteer</span></p>
+              <p class="tl-desc">NASA's yearly global hackathon, where teams spend a weekend working on challenges set by NASA.</p>
+              <ul>
+                <li>Joined the volunteer technical team behind the 2026 event.</li>
+                <li>Helped participating teams with setup, tools and technical problems so they could keep building.</li>
+                <li>Saw up close how teams take an idea to a working demo in one weekend, and picked up a lot along the way.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-users"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Social Media Team Volunteer</h3>
+                <span class="tl-date mono">2026</span>
+              </div>
+              <p class="tl-org">CCOD 10th Anniversary OD Summit <span class="tag">Volunteer</span></p>
+              <ul>
+                <li>Picked for the team that ran the summit's social media.</li>
+                <li>We aimed for two graphics and one video a day across Facebook, LinkedIn, Instagram, TikTok and WhatsApp.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-shield"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Auth Service Developer</h3>
+                <span class="tl-date mono">2026</span>
+              </div>
+              <p class="tl-org">CODEQUEST 2026 · Group 110 <span class="tag">Team project</span></p>
+              <ul>
+                <li>Built the authentication service for AudienceInsights: sign-up, login and JWT tokens.</li>
+                <li>The other microservices hand every login check to it, all running behind one nginx gateway.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-database"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Field Data Collector</h3>
+                <span class="tl-date mono">Bono Region</span>
+              </div>
+              <p class="tl-org">MIHOSO International Foundation <span class="tag">Field work</span></p>
+              <p class="tl-desc">A Sunyani-based NGO working on public health, social development and rural livelihoods.</p>
+              <ul>
+                <li>Collected and recorded field data for the foundation's community programmes.</li>
+                <li>Worked face to face with respondents and made sure each entry was accurate and complete.</li>
+                <li>Learned a lot about how much good data depends on clear questions and real consent.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-rocket"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Bootcamp Participant</h3>
+                <span class="tl-date mono">2025</span>
+              </div>
+              <p class="tl-org">Code The Vacation with Mortoti <span class="tag">Bootcamp</span></p>
+              <ul>
+                <li>Built the NOLAP Pay USSD simulator (*1145#) in Python as the final project.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="tl-item reveal">
+            <span class="tl-dot"><svg><use href="#i-layout"/></svg></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <h3>Freelance Graphic Designer</h3>
+                <span class="tl-date mono">Ongoing</span>
+              </div>
+              <p class="tl-org">Community projects <span class="tag">Freelance</span></p>
+              <ul>
+                <li>Design flyers and event graphics for people and groups in my community.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifications" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 06 certifications</p>
+          <h2>Certificates</h2>
+          <p class="section-sub">Click one to see it full size. Each can be checked with the issuer.</p>
+        </header>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal" id="cert-cllmsp">
+            <button class="cert-thumb" data-cert="assets/certs/CLLMSP-RedTeamLeaders.webp" data-title="Certified LLM Security Professional (CLLMSP)" aria-label="View CLLMSP certificate full size">
+              <img src="assets/certs/CLLMSP-RedTeamLeaders-thumb.webp" alt="Red Team Leaders certificate: Certified LLM Security Professional, awarded to Benarkuu Gabriel Gbiel Junior" loading="lazy" width="560" height="433" />
+            </button>
+            <div class="cert-body">
+              <p class="cert-issuer mono">Red Team Leaders</p>
+              <h3>Certified LLM Security Professional (CLLMSP)</h3>
+              <p class="cert-meta">Exam passed · Issued 29 Aug 2026</p>
+              <div class="cert-actions">
+                <a href="https://courses.redteamleaders.com/exam-completion/641cbb6ad87debce" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Verify <svg><use href="#i-external"/></svg></a>
+                <a href="assets/certs/CLLMSP-RedTeamLeaders.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" id="cert-nolap">
+            <button class="cert-thumb" data-cert="assets/certs/NOLAP-Internship-2026.webp" data-title="NOLAP Vacation Internship 2026: Frontend Development" aria-label="View NOLAP internship certificate full size">
+              <img src="assets/certs/NOLAP-Internship-2026-thumb.webp" alt="NOLAP Technologies certificate of internship, Frontend Development, awarded to Gabriel Gbiel Junior Benarkuu" loading="lazy" width="560" height="396" />
+            </button>
+            <div class="cert-body">
+              <p class="cert-issuer mono">NOLAP Technologies</p>
+              <h3>Vacation Internship 2026: Frontend Development</h3>
+              <p class="cert-meta">21 Sep to 15 Oct 2026 · No. NLP26-R481-KQBN</p>
+              <div class="cert-actions">
+                <a href="https://nolaptech.com/verify" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Verify <svg><use href="#i-external"/></svg></a>
+                <a href="assets/certs/NOLAP-Internship-2026.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">PDF</a>
+                <button class="btn btn-ghost btn-sm copy-btn" data-copy="NLP26-R481-KQBN" aria-label="Copy certificate number"><svg><use href="#i-copy"/></svg> ID</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cert-card reveal" id="cert-betechified">
+            <button class="cert-thumb" data-cert="assets/certs/BeTechified-Backend.webp" data-title="Foundational Course in Backend Development" aria-label="View BeTechified certificate full size">
+              <img src="assets/certs/BeTechified-Backend-thumb.webp" alt="BeTechified certificate of completion, Foundational Course in Backend Development, awarded to Benarkuu Gabriel Gbiel Junior" loading="lazy" width="560" height="396" />
+            </button>
+            <div class="cert-body">
+              <p class="cert-issuer mono">BeTechified</p>
+              <h3>Foundational Course in Backend Development</h3>
+              <p class="cert-meta">Issued 3 Oct 2026 · ID BT2609008</p>
+              <div class="cert-actions">
+                <a href="assets/certs/BeTechified-Backend.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View PDF <svg><use href="#i-file"/></svg></a>
+                <button class="btn btn-ghost btn-sm copy-btn" data-copy="BT2609008" aria-label="Copy certificate ID"><svg><use href="#i-copy"/></svg> ID</button>
+              </div>
+            </div>
+          </article>
+          <article class="cert-card reveal" id="cert-careerghana">
+            <button class="cert-thumb" data-cert="assets/certs/CareerGhana-FullStack-2026.webp" data-title="Full Stack Developer Internship" aria-label="View CareerGhana certificate full size">
+              <img src="assets/certs/CareerGhana-FullStack-2026-thumb.webp" alt="CareerGhana certificate of completion, Full Stack Developer internship, awarded to Gabriel Gbiel Junior Benarkuu" loading="lazy" width="560" height="396" />
+            </button>
+            <div class="cert-body">
+              <p class="cert-issuer mono">CareerGhana</p>
+              <h3>Full Stack Developer Internship</h3>
+              <p class="cert-meta">Completed 27 Oct 2026 · ID CG-2026-0033</p>
+              <div class="cert-actions">
+                <a href="https://careerghana.org/verify/CG-2026-0033" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Verify <svg><use href="#i-external"/></svg></a>
+                <a href="assets/certs/CareerGhana-FullStack-2026.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">PDF</a>
+                <button class="btn btn-ghost btn-sm copy-btn" data-copy="CG-2026-0033" aria-label="Copy certificate ID"><svg><use href="#i-copy"/></svg> ID</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="cert-extra reveal"><svg><use href="#i-cap"/></svg> <span>Also completed: <strong>AI 150, Fundamentals of Responsible AI for All</strong> · KNUST AI Courses Coordinating Office, 2026</span></p>
+      </div>
+    </section>
+
+    <!-- ===== HACKATHONS & ACHIEVEMENTS ===== -->
+    <section id="arena" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 07 the arena</p>
+          <h2>Hackathons &amp; events</h2>
+        </header>
+
+        <div class="arena-grid">
+          <article class="arena-card reveal">
+            <span class="arena-year mono">2026</span>
+            <svg class="arena-icon"><use href="#i-trophy"/></svg>
+            <h3>CODEQUEST 2026</h3>
+            <p>Group 110. I built the authentication microservice for AudienceInsights, a creator analytics platform.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-year mono">2026</span>
+            <svg class="arena-icon"><use href="#i-rocket"/></svg>
+            <h3>NASA Space Apps Challenge</h3>
+            <p>Volunteer on the technical team, helping participating teams sort out tech problems so they could keep building.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-year mono">Nov 2026</span>
+            <svg class="arena-icon"><use href="#i-shield"/></svg>
+            <h3>Lexsi AI Safety &amp; Alignment Hackathon</h3>
+            <p>Took part on the Fine-tuning &amp; Data Curation track.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-year mono">2021</span>
+            <svg class="arena-icon"><use href="#i-award"/></svg>
+            <h3>National Juniors Challenge</h3>
+            <p>Contestant representing St. Vitus JHS.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker mono">// 08 education</p>
+          <h2>Education</h2>
+        </header>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <span class="edu-icon"><svg><use href="#i-cap"/></svg></span>
+            <div>
+              <h3>BSc. Computer Science</h3>
+              <p class="edu-school">Kwame Nkrumah University of Science and Technology (KNUST), Kumasi</p>
+              <p class="edu-date mono">2025 to 2028 (expected)</p>
+              <p class="edu-label">Relevant coursework</p>
+              <ul class="chips chips-sm">
+                <li>AI 150: Responsible AI</li><li>Data Structures</li><li>Web Development</li><li>Database Systems</li><li>Intro to AI</li><li>Mobile App Development</li><li>Systems Analysis &amp; Design</li><li>Human-Computer Interaction</li><li>Numerical Methods</li>
+              </ul>
+            </div>
+          </article>
+          <article class="edu-card reveal">
+            <span class="edu-icon"><svg><use href="#i-library"/></svg></span>
+            <div>
+              <h3>WASSCE, General Science</h3>
+              <p class="edu-school">St. James Seminary Senior High School, Bono Region</p>
+              <p class="edu-date mono">2022 to 2024</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <header class="section-head left reveal">
+            <p class="kicker mono">// 09 contact</p>
+            <h2>Let's build something</h2>
+          </header>
+          <p class="reveal">
+            I'm looking for internships and junior roles in frontend or backend development and UI/UX design.
+            Remote, hybrid or on-site in Ghana all work for me. Email is the quickest way to reach me.
+          </p>
+
+          <ul class="contact-cards reveal">
+            <li>
+              <span class="cc-icon"><svg><use href="#i-mail"/></svg></span>
+              <div><span class="cc-label">Email</span><a href="mailto:yawbenarkuu@gmail.com">yawbenarkuu@gmail.com</a></div>
+              <button class="icon-btn copy-btn" data-copy="yawbenarkuu@gmail.com" aria-label="Copy email address"><svg><use href="#i-copy"/></svg></button>
+            </li>
+            <li>
+              <span class="cc-icon"><svg><use href="#i-phone"/></svg></span>
+              <div><span class="cc-label">Phone</span><a href="tel:+233203225160">+233 20 322 5160</a></div>
+            </li>
+            <li>
+              <span class="cc-icon"><svg><use href="#i-pin"/></svg></span>
+              <div><span class="cc-label">Location</span><span>Kumasi, Ghana (GMT)</span></div>
+            </li>
+          </ul>
+
+          <ul class="social-row reveal" aria-label="Social links">
+            <li><a href="https://github.com/Gabby-Css" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://x.com/gabbytog" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a></li>
+            <li><a href="https://www.instagram.com/lilgabby_yb/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+            <li><a href="https://www.snapchat.com/add/lilgabby_yb" target="_blank" rel="noopener" aria-label="Snapchat"><svg><use href="#i-snapchat"/></svg></a></li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="contact-form reveal" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="topic">What's it about?</label>
+            <select id="topic" name="topic">
+              <option>Internship opportunity</option>
+              <option>Junior developer role</option>
+              <option>Freelance project</option>
+              <option>Collaboration</option>
+              <option>Just saying hi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me a bit about it…" required></textarea>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Send message <svg><use href="#i-arrow"/></svg></button>
+          <p class="form-note">This opens your email app with the message ready to send. Nothing is stored on this site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer>
-    <p>&copy; 2026 Gabriel Benarkuu. All rights reserved.</p>
-    <nav class="footer-nav">
-      <a href="#home">Home</a> |
-      <a href="#about">About</a> |
-      <a href="#skills">Skills</a> |
-      <a href="#projects">Projects</a> |
-      <a href="#experience">Experience</a> |
-      <a href="#education">Education</a> |
-      <a href="#contact">Contact</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo"><span class="logo-mark">GB</span><span class="logo-text">Gabriel<span class="logo-dot">.</span></span></a>
+        <p>Frontend and backend developer and UI/UX designer. Computer Science at KNUST, Certified LLM Security Professional.</p>
+      </div>
+      <div>
+        <h3 class="footer-h">Quick links</h3>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="resume.html">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Fun stuff</h3>
+        <ul class="footer-links">
+          <li><button class="link-btn" data-open="terminal">Open the terminal</button></li>
+          <li><button class="link-btn" data-open="game">Play Bug Hunt</button></li>
+          <li><button class="link-btn" data-open="palette">Command palette (Ctrl K)</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-h">Connect</h3>
+        <ul class="social-row">
+          <li><a href="https://github.com/Gabby-Css" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://x.com/gabbytog" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a></li>
+          <li><a href="https://www.instagram.com/lilgabby_yb/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.snapchat.com/add/lilgabby_yb" target="_blank" rel="noopener" aria-label="Snapchat"><svg><use href="#i-snapchat"/></svg></a></li>
+          <li><a href="mailto:yawbenarkuu@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Gabriel Benarkuu · <button class="link-btn" data-open="privacy">Privacy</button></p>
+      <p class="mono footer-tag">Logic in the backend, polish on the frontend. Built in Kumasi with plain HTML, CSS &amp; JavaScript.</p>
+      <p class="status-line mono"><span class="pulse-dot"></span> All systems go · open to internships and work</p>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== PROJECT MODAL ===== -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box modal-lg">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <div id="pmContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== CERTIFICATE LIGHTBOX ===== -->
+  <div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box modal-xl">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <h3 id="cmTitle" class="cm-title"></h3>
+      <img id="cmImg" alt="" />
+    </div>
+  </div>
+
+  <!-- ===== COMMAND PALETTE ===== -->
+  <div class="modal palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box palette-box">
+      <div class="palette-input">
+        <svg><use href="#i-search"/></svg>
+        <input id="paletteInput" type="text" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands" aria-controls="paletteList" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul id="paletteList" class="palette-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- ===== TERMINAL ===== -->
+  <div class="modal" id="terminal" role="dialog" aria-modal="true" aria-label="Interactive terminal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box term-box">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="mono">gabriel@portfolio: ~</span>
+        <button class="icon-btn modal-close" data-close aria-label="Close terminal"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="term-body mono" id="termBody" tabindex="0">
+        <div id="termOut"></div>
+        <form id="termForm" class="term-line">
+          <label for="termInput"><span class="t-user">gabriel@portfolio</span>:<span class="t-path">~</span>$</label>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BUG HUNT GAME ===== -->
+  <div class="modal" id="game" role="dialog" aria-modal="true" aria-labelledby="gameTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box game-box">
+      <button class="icon-btn modal-close" data-close aria-label="Close game"><svg><use href="#i-close"/></svg></button>
+      <h3 id="gameTitle"><svg><use href="#i-game"/></svg> Bug Hunt</h3>
+      <p class="game-sub">Squash as many bugs as you can in 20 seconds. Click or tap them.</p>
+      <div class="game-hud mono">
+        <span>Squashed: <b id="gScore">0</b></span>
+        <span>Time: <b id="gTime">20</b>s</span>
+        <span>Best: <b id="gBest">0</b></span>
+      </div>
+      <div class="game-arena" id="gArena">
+        <button class="btn btn-primary" id="gStart">Start debugging</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRIVACY ===== -->
+  <div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <h3 id="privTitle">Privacy</h3>
+      <ul class="check-list">
+        <li>No cookies, analytics or trackers.</li>
+        <li>Your browser stores just two things on your own device: your light/dark choice and your Bug Hunt best score. Clear your site data to remove them.</li>
+        <li>The contact form opens your own email app. Nothing you type is sent to or stored by this site.</li>
+        <li>The "Fresh from GitHub" list loads public data straight from GitHub's API, so GitHub receives that request (see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>).</li>
+        <li>Fonts are self-hosted under the SIL Open Font License, with no third-party font requests.</li>
+        <li>Like any website, the hosting service (for example GitHub Pages or Vercel) may keep standard server logs, such as IP addresses, to run and protect the site.</li>
+      </ul>
+      <p class="muted">Questions? <a href="mailto:yawbenarkuu@gmail.com">yawbenarkuu@gmail.com</a></p>
+    </div>
+  </div>
+
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

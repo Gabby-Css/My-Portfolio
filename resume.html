@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Gabriel Benarkuu</title>
+  <meta name="description" content="Resume of Gabriel Benarkuu (Benarkuu Gabriel Gbiel Junior): frontend and backend developer and UI/UX designer, Computer Science at KNUST, Certified LLM Security Professional." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+
+    :root {
+      --ink: #0b1323; --muted: #475569; --faint: #64748b; --line: #dbe3ef;
+      --blue: #1d4ed8; --navy: #0b1a45; --cyan: #0891b2; --chip: #eef3fc;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: var(--ink);
+      background: #060a16 radial-gradient(80% 50% at 50% 0%, rgba(37,99,235,.25), transparent 70%) no-repeat;
+      line-height: 1.5; font-size: 10.5pt;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* toolbar (screen only) */
+    .toolbar {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: .8rem 1.4rem; background: rgba(6,10,22,.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .toolbar a.back { color: #cfe0ff; font-weight: 600; font-size: .95rem; }
+    .toolbar .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .tbtn {
+      display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border-radius: 10px; font: 600 .88rem "Inter", sans-serif;
+      border: 1px solid rgba(96,165,250,.4); color: #e7eefb; background: transparent; cursor: pointer; text-decoration: none !important;
+    }
+    .tbtn.primary { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: transparent; }
+    .tbtn svg { width: 16px; height: 16px; }
+
+    /* paper */
+    .paper {
+      width: min(100% - 2rem, 210mm); margin: 2rem auto 3rem; background: #fff; border-radius: 6px;
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); overflow: hidden;
+    }
+    .head {
+      background: linear-gradient(120deg, var(--navy) 0%, #12307d 60%, #1d4ed8 100%); color: #fff;
+      padding: 26px 34px 22px; position: relative;
+    }
+    .head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #22d3ee, #60a5fa); }
+    .head-row { display: flex; gap: 22px; align-items: center; }
+    .head img { width: 86px; height: 86px; border-radius: 14px; object-fit: cover; object-position: center 18%; border: 2px solid rgba(255,255,255,.5); flex-shrink: 0; }
+    .head h1 { font-family: "Space Grotesk", sans-serif; font-size: 25pt; letter-spacing: -.02em; margin: 0; line-height: 1.05; }
+    .head .legal { font-size: 9pt; color: #bcd0f7; margin: 3px 0 6px; }
+    .head .title { font-family: "JetBrains Mono", monospace; font-size: 10pt; color: #a5f3fc; margin: 0; }
+    .contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 9pt; }
+    .contact a, .contact span { color: #e7eefb; display: inline-flex; align-items: center; gap: 6px; }
+    .contact svg { width: 12px; height: 12px; color: #7dd3fc; }
+
+    .body { display: grid; grid-template-columns: 1fr 2.05fr; }
+    .side { background: #f6f8fc; border-right: 1px solid var(--line); padding: 22px 20px; }
+    .main { padding: 22px 30px 26px 26px; }
+
+    h2 {
+      font-family: "Space Grotesk", sans-serif; font-size: 10.5pt; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--blue); margin: 0 0 9px; padding-bottom: 5px; border-bottom: 1.5px solid var(--line); display: flex; align-items: center; gap: 7px;
+    }
+    h2::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, #22d3ee, #1d4ed8); }
+    section { margin-bottom: 17px; break-inside: avoid-page; }
+    p { margin: 0 0 6px; }
+    .summary { color: #1f2a3d; }
+
+    .skill-block { margin-bottom: 9px; }
+    .skill-block h3 { font-size: 8.5pt; font-weight: 700; color: var(--ink); margin: 0 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chips span { font-size: 8.3pt; padding: 1.5px 7px; border-radius: 5px; background: var(--chip); color: #1e3a8a; border: 1px solid #d6e2f8; }
+
+    .item { margin-bottom: 11px; break-inside: avoid; }
+    .item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .item h3 { font-size: 10.5pt; margin: 0; font-weight: 700; font-family: "Inter", sans-serif; }
+    .date { font-family: "JetBrains Mono", monospace; font-size: 8.3pt; color: var(--cyan); white-space: nowrap; }
+    .org { color: var(--muted); font-weight: 500; font-size: 9.5pt; margin: 1px 0 3px; }
+    ul { margin: 0; padding-left: 15px; }
+    li { margin-bottom: 2px; color: #26324a; }
+    li::marker { color: var(--blue); }
+    .stack { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--faint); margin-top: 2px; }
+
+    .side .item h3 { font-size: 9.5pt; }
+    .side .org { font-size: 8.8pt; }
+    .side p, .side li { font-size: 9pt; }
+    .cert { margin-bottom: 9px; break-inside: avoid; }
+    .cert strong { display: block; font-size: 9pt; line-height: 1.3; }
+    .cert span { display: block; font-size: 8.3pt; color: var(--muted); }
+    .cert a { font-size: 8pt; overflow-wrap: anywhere; }
+    .plain { list-style: none; padding: 0; }
+    .plain li { margin-bottom: 4px; }
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .ref { break-inside: avoid; }
+    .ref strong { display: block; font-size: 9.5pt; }
+    .ref span { display: block; font-size: 8.5pt; color: var(--muted); line-height: 1.4; }
+
+    .foot { padding: 10px 30px 14px; border-top: 1px solid var(--line); font-size: 8pt; color: var(--faint); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    @media screen and (max-width: 760px) {
+      .body { grid-template-columns: 1fr; }
+      .side { border-right: 0; border-bottom: 1px solid var(--line); }
+      .head-row { flex-direction: column; align-items: flex-start; }
+      .main { padding: 20px; }
+      body { font-size: 11pt; }
+      .main { order: -1; }
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+    @media screen and (max-width: 560px) {
+      .toolbar { padding: .6rem .9rem; }
+      .tbtn { padding: .45rem .75rem; font-size: .82rem; }
+      .long { display: none; }
+      .paper { width: calc(100% - 1rem); margin-top: 1rem; }
+      .head { padding: 22px 20px 20px; }
+    }
+
+    @page { size: A4; margin: 11mm 0 10mm; }
+    @page :first { margin-top: 0; }
+    @media print {
+      body { background: #fff; font-size: 9.6pt; }
+      .toolbar { display: none; }
+      .paper { width: 210mm; margin: 0; box-shadow: none; border-radius: 0; }
+      .body { grid-template-columns: 1fr 2.05fr; }
+      a { color: var(--blue); }
+      .head, .side, .chips span, h2::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Resume actions">
+    <a href="index.html" class="back">← Back<span class="long"> to portfolio</span></a>
+    <div class="actions">
+      <a class="tbtn" href="assets/Gabriel_Benarkuu_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download PDF
+      </a>
+      <button class="tbtn primary" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print<span class="long"> / Save as PDF</span>
+      </button>
+    </div>
+  </nav>
+
+  <article class="paper">
+    <header class="head">
+      <div class="head-row">
+        <img src="assets/img/headshot.jpg" alt="Portrait of Gabriel Benarkuu" width="86" height="86" />
+        <div>
+          <h1>Gabriel Benarkuu</h1>
+          <p class="legal">Benarkuu Gabriel Gbiel Junior</p>
+          <p class="title">Frontend &amp; Backend Developer · UI/UX Designer · Computer Science, KNUST</p>
+        </div>
+      </div>
+      <div class="contact">
+        <a href="mailto:yawbenarkuu@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>yawbenarkuu@gmail.com</a>
+        <a href="tel:+233203225160"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+233 20 322 5160</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Kumasi, Ghana</span>
+        <a href="https://www.linkedin.com/in/yawbenarkuu-12b238348/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>linkedin.com/in/yawbenarkuu-12b238348</a>
+        <a href="https://github.com/Gabby-Css"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>github.com/Gabby-Css</a>
+        <a href="https://www.instagram.com/lilgabby_yb/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>instagram.com/lilgabby_yb</a>
+        <a href="https://www.snapchat.com/add/lilgabby_yb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>Snapchat: lilgabby_yb</a>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="side">
+        <section>
+          <h2>Skills</h2>
+          <div class="skill-block"><h3>Languages</h3><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Java</span><span>C++</span><span>Dart</span><span>SQL</span><span>x86 Assembly</span></div></div>
+          <div class="skill-block"><h3>Frontend</h3><div class="chips"><span>React</span><span>Vite</span><span>HTML/CSS</span><span>Responsive UI</span><span>Flutter</span><span>React Native</span></div></div>
+          <div class="skill-block"><h3>Backend</h3><div class="chips"><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>REST APIs</span><span>JWT / bcrypt</span></div></div>
+          <div class="skill-block"><h3>Data</h3><div class="chips"><span>PostgreSQL</span><span>SQLite</span><span>Firebase</span><span>DB design</span></div></div>
+          <div class="skill-block"><h3>UI/UX Design</h3><div class="chips"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>User flows</span><span>Graphic design</span></div></div>
+          <div class="skill-block"><h3>Tools</h3><div class="chips"><span>Git/GitHub</span><span>Docker</span><span>Linux CLI</span><span>nginx</span></div></div>
+        </section>
+
+        <section>
+          <h2>Certifications</h2>
+          <div class="cert">
+            <strong>Certified LLM Security Professional (CLLMSP)</strong>
+            <span>Red Team Leaders · Aug 2026</span>
+            <a href="https://courses.redteamleaders.com/exam-completion/641cbb6ad87debce">Verify credential</a>
+          </div>
+          <div class="cert">
+            <strong>Vacation Internship 2026: Frontend Development</strong>
+            <span>NOLAP Technologies · 21 Sep to 15 Oct 2026</span>
+            <span>No. NLP26-R481-KQBN</span>
+            <a href="https://nolaptech.com/verify">Verify at nolaptech.com/verify</a>
+          </div>
+          <div class="cert">
+            <strong>Foundational Course in Backend Development</strong>
+            <span>BeTechified · Oct 2026 · ID BT2609008</span>
+          </div>
+          <div class="cert">
+            <strong>Full Stack Developer Internship</strong>
+            <span>CareerGhana · 27 Oct 2026</span>
+            <span>ID CG-2026-0033</span>
+            <a href="https://careerghana.org/verify/CG-2026-0033">Verify at careerghana.org/verify</a>
+          </div>
+          <div class="cert">
+            <strong>AI 150: Fundamentals of Responsible AI for All</strong>
+            <span>KNUST AI Courses Coordinating Office · 2026</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="item">
+            <h3>BSc. Computer Science</h3>
+            <p class="org">KNUST, Kumasi</p>
+            <p class="date">2025 to 2028 (expected)</p>
+            <p style="font-size:8.5pt;color:#475569;margin-top:4px">Coursework: Data Structures, Web Development, Database Systems, Intro to AI, Mobile App Development, Systems Analysis &amp; Design, Human-Computer Interaction</p>
+          </div>
+          <div class="item">
+            <h3>WASSCE, General Science</h3>
+            <p class="org">St. James Seminary SHS, Bono Region</p>
+            <p class="date">2022 to 2024</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Volunteering</h2>
+          <ul class="plain">
+            <li><strong>Social Media Team Volunteer</strong>, CCOD 10th Anniversary OD Summit 2026</li>
+            <li><strong>Freelance graphic designer</strong>, flyers and event graphics for my community</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Interests</h2>
+          <p>Graphic design, video editing and content creation, gaming, AI safety.</p>
+        </section>
+      </aside>
+
+      <!-- ===== MAIN ===== -->
+      <div class="main">
+        <section>
+          <h2>Profile</h2>
+          <p class="summary">
+            Third-year Computer Science student at KNUST. I design interfaces in Figma, build them in React,
+            and write the Node.js and Spring Boot APIs that sit behind them. In 2026 I completed a frontend
+            internship at NOLAP Technologies and BeTechified's backend development course, earned the Certified
+            LLM Security Professional (CLLMSP) credential, and volunteered on the technical team at NASA Space Apps.
+            I'm looking for an internship in frontend development, backend development or UI/UX design where I can
+            learn from a real team and ship work people use.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <div class="item">
+            <div class="item-top"><h3>Frontend Development Intern</h3><span class="date">Sep to Oct 2026</span></div>
+            <p class="org">NOLAP Technologies · Vacation Internship 2026</p>
+            <ul>
+              <li>Spent four weeks on the Frontend Development track and built web interfaces as part of the programme.</li>
+              <li>My certificate credits "the dedication and quality of work shown throughout".</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Backend Development Trainee</h3><span class="date">Completed Oct 2026</span></div>
+            <p class="org">BeTechified · Foundational Course in Backend Development</p>
+            <ul>
+              <li>Built REST APIs with Node.js and Express, including the Group 3A Expense Tracker API with filtering, pagination and its own test suite.</li>
+              <li>Got comfortable with CRUD design, input validation, error handling and clean project structure.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Technical Team Volunteer</h3><span class="date">2026</span></div>
+            <p class="org">NASA International Space Apps Challenge</p>
+            <ul>
+              <li>Joined the volunteer technical team for the 2026 hackathon and helped participating teams with setup, tools and technical problems so they could keep building.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Auth Service Developer</h3><span class="date">2026</span></div>
+            <p class="org">CODEQUEST 2026 · Group 110 · AudienceInsights</p>
+            <ul>
+              <li>Built the Spring Boot authentication microservice (sign-up, login, JWT tokens) that the other services rely on, running behind an nginx API gateway.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Field Data Collector</h3><span class="date">Bono Region</span></div>
+            <p class="org">MIHOSO International Foundation · public health and livelihoods NGO, Sunyani</p>
+            <ul>
+              <li>Collected and recorded field data for the foundation's community programmes, working face to face with respondents.</li>
+              <li>Made sure each entry was accurate and complete, and learned how much good data depends on clear questions and real consent.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Selected Projects</h2>
+          <div class="item">
+            <div class="item-top"><h3>Fixora: Campus Issue Reporting</h3><span class="date">In progress</span></div>
+            <ul><li>UI/UX designer for the CSM 399 capstone (Group 46). Designing the admin and technician screens in Figma, from a student's report to a technician's fix.</li></ul>
+            <p class="stack">Figma · Design system · Web app</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Pulse: Fitness Tracker</h3><span class="date">2026</span></div>
+            <ul><li>Tracks steps, water, sleep and workouts, with bcrypt-secured accounts, progress rings and 7/14/30-day dashboards.</li></ul>
+            <p class="stack">Node.js · Express 5 · SQLite · github.com/Gabby-Css/Fitness_tracker</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>Booking Scheduler</h3><span class="date">2026</span></div>
+            <ul><li>Slot booking where a database constraint makes double-booking impossible (the API returns 409), with booking codes and .ics export.</li></ul>
+            <p class="stack">Node.js · Express 5 · SQLite · github.com/Gabby-Css/Booking-app</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>RecipeHub</h3><span class="date">2026</span></div>
+            <ul><li>React recipe finder with search, categories, step-by-step instructions and saved favourites.</li></ul>
+            <p class="stack">React 19 · Vite · React Router · TheMealDB API · github.com/Gabby-Css/recipehub</p>
+          </div>
+          <div class="item">
+            <div class="item-top"><h3>SkillSwap</h3><span class="date">In progress</span></div>
+            <ul><li>Skill exchange app for KNUST students: teach one skill, learn another, with matching, chat and offline support.</li></ul>
+            <p class="stack">Flutter · Firebase · Cloud Functions · Paystack</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Hackathons &amp; Achievements</h2>
+          <ul>
+            <li><strong>Lexsi AI Safety &amp; Alignment Hackathon</strong> (Nov 2026): Fine-tuning &amp; Data Curation track.</li>
+            <li><strong>CODEQUEST 2026</strong>: built the auth service for AudienceInsights with Group 110.</li>
+            <li><strong>National Juniors Challenge</strong> (2021): contestant for St. Vitus JHS.</li>
+          </ul>
+        </section>
+
+        <section class="refs">
+          <h2>Referees</h2>
+          <div class="ref-grid">
+            <div class="ref">
+              <strong>Mr. Osae Williams</strong>
+              <span>Tutor, Department of Mathematics, St. James Seminary SHS</span>
+              <span>+233 24 591 8545</span>
+              <span>williamosae24@gmail.com</span>
+            </div>
+            <div class="ref">
+              <strong>Mr. Emmanuel Oppong</strong>
+              <span>Tutor, Department of Science, St. James Seminary SHS</span>
+              <span>+233 24 050 8244</span>
+              <span>emmanueloppon511@gmail.com</span>
+            </div>
+            <div class="ref">
+              <strong>Prince Larbi</strong>
+              <span>+233 50 307 5935</span>
+              <span>phiddyconcept@gmail.com</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>Gabriel Benarkuu · Resume · <span id="updated">November 2026</span></span>
+      <span>Full portfolio, case studies and certificates: github.com/Gabby-Css/My-Portfolio</span>
+    </footer>
+  </article>
+</body>
+</html>

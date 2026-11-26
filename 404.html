@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 | Gabriel Benarkuu</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+      background: #060a16 radial-gradient(60% 50% at 50% 30%, rgba(37,99,235,.28), transparent 70%) no-repeat;
+      color: #e7eefb; font-family: "Inter", system-ui, sans-serif; text-align: center;
+    }
+    .code { font-family: "Space Grotesk", sans-serif; font-size: clamp(5rem, 22vw, 10rem); line-height: 1; margin: 0;
+      background: linear-gradient(90deg, #60a5fa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .term { font-family: "JetBrains Mono", monospace; background: #0c1428; border: 1px solid rgba(96,165,250,.25); border-radius: 12px;
+      padding: 1rem 1.25rem; text-align: left; margin: 1.5rem auto; max-width: 30rem; font-size: .9rem; color: #94a3b8; }
+    .term b { color: #22d3ee; font-weight: 500; }
+    .term .err { color: #f87171; }
+    p { color: #94a3b8; margin: 0 0 1.5rem; }
+    a { display: inline-block; padding: .8rem 1.4rem; border-radius: 12px; font-weight: 600; text-decoration: none; color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    a:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="code">404</h1>
+    <div class="term" aria-hidden="true">
+      <div><b>gabriel@portfolio</b>:~$ cd <span id="path">/this-page</span></div>
+      <div class="err">bash: cd: no such file or directory</div>
+    </div>
+    <p>This page doesn't exist, or it moved.</p>
+    <a href="index.html">Back to the portfolio</a>
+  </main>
+  <script>
+    try { var p = location.pathname.split("/").pop() || "/"; document.getElementById("path").textContent = "/" + p.replace(/[^\w.\-]/g, "").slice(0, 30); } catch (e) {}
+  </script>
+</body>
+</html>
