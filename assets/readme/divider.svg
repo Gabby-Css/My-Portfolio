@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" width="1200" height="12" role="img" aria-label="Divider">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6" stop-opacity="0"/><stop offset=".2" stop-color="#3b82f6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset=".8" stop-color="#a855f7"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+  .run{animation:run 4.5s ease-in-out infinite}
+  @keyframes run{0%{transform:translateX(-300px)}100%{transform:translateX(1300px)}}
+  .dot{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect y="5" width="1200" height="2" rx="1" fill="url(#g)" opacity=".8"/>
+<rect class="run" y="4" width="300" height="4" rx="2" fill="url(#s)"/>
+<circle class="dot" cx="600" cy="6" r="3" fill="#22d3ee"/>
+</svg>
